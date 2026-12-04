@@ -34,11 +34,14 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.List;
+
 public final class MainActivity extends Activity {
     private static final long STATUS_REFRESH_INTERVAL_MS = 1000L;
     private static final String UI_PREFERENCES = "ui_preferences";
     private static final String KEY_CONTENT_STYLE = "content_style";
     private static final String KEY_COLOR_MODE = "color_mode";
+    private static final String KEY_ROOT_MANAGER = "root_manager_package";
     private static final String STYLE_DEFAULT = "DEFAULT";
     private static final String STYLE_AERO_GLASS = "AERO_GLASS";
     private static final String COLOR_SYSTEM = "SYSTEM";
@@ -93,6 +96,12 @@ public final class MainActivity extends Activity {
                 "ui",
                 "dashboard-opened",
                 buildDeviceSummary());
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        setContentView(buildScreen());
     }
 
     @Override
@@ -306,10 +315,11 @@ public final class MainActivity extends Activity {
 
         LinearLayout managers = new LinearLayout(this);
         managers.setOrientation(LinearLayout.HORIZONTAL);
+        managers.setBaselineAligned(false);
+        managers.setGravity(Gravity.TOP);
         managers.setPadding(0, dp(10), 0, 0);
-        String managerPackage = resolveRootManager();
         addWeightedButton(managers, compactAction(getString(R.string.open_root_manager),
-                view -> openPackage(managerPackage)));
+                view -> openSelectedRootManager()));
         addWeightedButton(managers, compactAction(getString(R.string.open_vector_lsposed),
                 view -> openPackage(resolveHookManager())));
         statusCard.addView(managers, matchWrap());
@@ -392,11 +402,13 @@ public final class MainActivity extends Activity {
     }
 
     private String resolveRootManager() {
-        String[] candidates = {"me.yuki.folk", "com.topjohnwu.magisk", "me.weishu.kernelsu", "me.bmax.apatch"};
-        for (String candidate : candidates) {
-            if (getPackageManager().getLaunchIntentForPackage(candidate) != null) return candidate;
+        List<RootManagers.Manager> managers = RootManagers.find(this);
+        String preferred = getSharedPreferences(UI_PREFERENCES, MODE_PRIVATE)
+                .getString(KEY_ROOT_MANAGER, null);
+        for (RootManagers.Manager manager : managers) {
+            if (manager.packageName.equals(preferred)) return preferred;
         }
-        return null;
+        return managers.isEmpty() ? null : managers.get(0).packageName;
     }
 
     private String resolveHookManager() {
@@ -408,11 +420,45 @@ public final class MainActivity extends Activity {
     }
 
     private String rootManagerName(String packageName) {
-        if ("me.yuki.folk".equals(packageName)) return "FolkPatch";
-        if ("com.topjohnwu.magisk".equals(packageName)) return "Magisk";
-        if ("me.weishu.kernelsu".equals(packageName)) return "KernelSU";
-        if ("me.bmax.apatch".equals(packageName)) return "APatch";
+        for (RootManagers.Manager manager : RootManagers.find(this)) {
+            if (manager.packageName.equals(packageName)) return manager.name;
+        }
         return packageName;
+    }
+
+    private void openSelectedRootManager() {
+        List<RootManagers.Manager> managers = RootManagers.find(this);
+        if (managers.size() > 1 && getSharedPreferences(UI_PREFERENCES, MODE_PRIVATE)
+                .getString(KEY_ROOT_MANAGER, null) == null) {
+            showRootManagerChooser(managers);
+        } else {
+            openPackage(resolveRootManager());
+        }
+    }
+
+    private void showRootManagerChooser(List<RootManagers.Manager> managers) {
+        if (managers.isEmpty()) {
+            Toast.makeText(this, R.string.manager_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String selected = resolveRootManager();
+        String[] names = new String[managers.size()];
+        int checked = 0;
+        for (int i = 0; i < managers.size(); i++) {
+            RootManagers.Manager manager = managers.get(i);
+            names[i] = manager.name + " (" + manager.packageName + ")";
+            if (manager.packageName.equals(selected)) checked = i;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.root_manager_choice_title)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    getSharedPreferences(UI_PREFERENCES, MODE_PRIVATE).edit()
+                            .putString(KEY_ROOT_MANAGER, managers.get(which).packageName).apply();
+                    dialog.dismiss();
+                    recreate();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void openPackage(String packageName) {
@@ -579,6 +625,15 @@ public final class MainActivity extends Activity {
                     Toast.makeText(this, R.string.toast_snapshot_saved,
                             Toast.LENGTH_SHORT).show();
                 });
+        List<RootManagers.Manager> rootManagers = RootManagers.find(this);
+        if (rootManagers.size() > 1) {
+            addOverlayMenuItem(panel, "◆", Color.rgb(0, 151, 136),
+                    getString(R.string.root_manager_choice_title),
+                    getString(R.string.root_manager_choice_desc), () -> {
+                        dialog.dismiss();
+                        showRootManagerChooser(rootManagers);
+                    });
+        }
         addOverlayMenuItem(panel, "ⓘ", Color.rgb(104, 75, 165),
                 getString(R.string.menu_about),
                 getString(R.string.menu_about_desc), () -> {

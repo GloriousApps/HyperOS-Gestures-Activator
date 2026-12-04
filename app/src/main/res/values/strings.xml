@@ -128,11 +128,13 @@
     <string name="authorization_title">Authorization status</string>
     <string name="device_version_label">DEVICE &amp; VERSION</string>
     <string name="root_manager_label">ROOT MANAGER</string>
-    <string name="root_active">Root active</string>
+    <string name="root_active">Manager found</string>
     <string name="root_unavailable">Root manager unavailable</string>
     <string name="not_detected">Not detected</string>
-    <string name="superuser_ready">Superuser access ready</string>
+    <string name="superuser_ready">Manager app installed</string>
     <string name="open_root_manager">Open root manager</string>
+    <string name="root_manager_choice_title">Root manager launcher</string>
+    <string name="root_manager_choice_desc">Choose which installed manager to open</string>
     <string name="open_vector_lsposed">Open Vector / LSPosed</string>
     <string name="manager_unavailable">Manager application is unavailable</string>
     <string name="section_health_collapsed_desc">SystemUI, Xiaomi engine and navigation readiness</string>

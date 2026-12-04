@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.2.0"><strong>v1.2.0 APK indir</strong></a>
+  <a href="https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.3.0"><strong>v1.3.0 APK indir</strong></a>
   · <a href="#uyumluluk">Uyumluluk</a>
   · <a href="https://github.com/GloriousTR/HyperOS-Gestures-Activator/issues">Sorun bildir</a>
   · <a href="https://t.me/glorioustr">Telegram</a>
@@ -75,7 +75,7 @@ sayılır ve Live Diagnostics'e kaydedilir.
 
 ## Kurulum
 
-1. [v1.2.0 sürümünden](https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.2.0) `HyperOS-Gestures-Activator-v1.2.0.apk` dosyasını indirin ve kurun.
+1. [v1.3.0 sürümünden](https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.3.0) `HyperOS-Gestures-Activator-v1.3.0.apk` dosyasını indirin ve kurun.
 2. Bilgisayarda ADB ile aşağıdaki izni bir kez verin:
 
    ```powershell

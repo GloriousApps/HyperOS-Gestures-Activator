@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.2.0"><strong>Download v1.2.0 APK</strong></a>
+  <a href="https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.3.0"><strong>Download v1.3.0 APK</strong></a>
   · <a href="#compatibility">Compatibility</a>
   · <a href="https://github.com/GloriousTR/HyperOS-Gestures-Activator/issues">Report an issue</a>
   · <a href="https://t.me/glorioustr">Telegram</a>
@@ -74,7 +74,7 @@ freezes, excessive repeats within 650 ms are safely ignored and logged.
 
 ## Install
 
-1. Download and install `HyperOS-Gestures-Activator-v1.2.0.apk` from the [v1.2.0 release](https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.2.0).
+1. Download and install `HyperOS-Gestures-Activator-v1.3.0.apk` from the [v1.3.0 release](https://github.com/GloriousTR/HyperOS-Gestures-Activator/releases/tag/v1.3.0).
 2. Grant this permission once through ADB:
 
    ```powershell

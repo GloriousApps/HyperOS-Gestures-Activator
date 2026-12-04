@@ -120,11 +120,13 @@
     <string name="authorization_title">Yetkilendirme durumu</string>
     <string name="device_version_label">CİHAZ VE SÜRÜM</string>
     <string name="root_manager_label">ROOT YÖNETİCİSİ</string>
-    <string name="root_active">Root aktif</string>
+    <string name="root_active">Yönetici bulundu</string>
     <string name="root_unavailable">Root yöneticisi bulunamadı</string>
     <string name="not_detected">Algılanamadı</string>
-    <string name="superuser_ready">Süper kullanıcı erişimi hazır</string>
+    <string name="superuser_ready">Yönetici uygulaması kurulu</string>
     <string name="open_root_manager">Root yöneticisini aç</string>
+    <string name="root_manager_choice_title">Root yöneticisi başlatıcısı</string>
+    <string name="root_manager_choice_desc">Açılacak kurulu yöneticiyi seç</string>
     <string name="open_vector_lsposed">Vector / LSPosed uygulamasını aç</string>
     <string name="manager_unavailable">Yönetici uygulaması kullanılamıyor</string>
     <string name="section_health_collapsed_desc">SystemUI, Xiaomi motoru ve gezinme durumu</string>

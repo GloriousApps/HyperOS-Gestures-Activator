@@ -7,11 +7,19 @@
 
     <queries>
         <package android:name="me.yuki.folk" />
+        <package android:name="me.yuki.fina" />
+        <package android:name="me.yuki.fina.pr" />
+        <package android:name="me.yuki.aster" />
+        <package android:name="me.yuki.folksu" />
         <package android:name="org.matrix.vector.manager" />
         <package android:name="org.lsposed.manager" />
         <package android:name="com.topjohnwu.magisk" />
         <package android:name="me.weishu.kernelsu" />
         <package android:name="me.bmax.apatch" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
