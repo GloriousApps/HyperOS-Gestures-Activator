@@ -140,5 +140,5 @@ HyperOS, MIUI ve Xiaomi ilgili sahiplerinin ticari markalarıdır.
 incelenmiştir; atıflar [NOTICE](NOTICE) dosyasındadır.
 
 <p align="center">
-  HyperOS kullanıcıları için <a href="https://github.com/GloriousTR">GloriousTR</a> tarafından geliştirildi.
+  HyperOS kullanıcıları için <a href="https://github.com/GloriousApps">GloriousApps</a> tarafından geliştirildi.
 </p>
